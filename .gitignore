@@ -1,0 +1,8 @@
+# Cargo generated files
+/target
+
+# MacOS generated files
+.DS_Store
+
+# Provided Advent of Code inputs/examples
+inputs/
