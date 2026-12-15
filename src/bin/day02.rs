@@ -6,10 +6,10 @@ static INPUT: &str = include_str!("../../inputs/day02.input.txt");
 
 fn main() {
     let input = INPUT.lines().next().unwrap();
-    print_day(2, _day2(input));
+    print_day(2, day2(input));
 }
 
-fn _day2(input: &str) -> (usize, usize) {
+fn day2(input: &str) -> (usize, usize) {
     let instructions = once('r').chain(input.chars()).collect::<Vec<_>>();
 
     // Part 1
@@ -62,5 +62,31 @@ fn dist_between(from: char, to: char) -> usize {
         6 + to_idx - from_idx
     } else {
         to_idx - from_idx
+    }
+}
+
+#[cfg(test)]
+mod day2_tests {
+    use super::*;
+
+    #[test]
+    fn examples() {
+        // Part 1 cases
+        assert_eq!(day2("obbvb").0, 16);
+        assert_eq!(day2("roygbv").0, 11);
+        assert_eq!(day2("vbgyor").0, 30);
+        assert_eq!(day2("vvvvvv").0, 35);
+
+        // Part 2 cases
+        assert_eq!(day2("rybryb").1, 32);
+        assert_eq!(day2("vrvbvg").1, 33);
+        assert_eq!(day2("groovyyoyo").1, 55);
+        assert_eq!(day2("roygbvroygbvroygbv").1, 103);
+    }
+
+    #[test]
+    fn input() {
+        let input = INPUT.lines().next().unwrap();
+        assert_eq!(day2(input), (3368, 5629));
     }
 }
