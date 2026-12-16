@@ -1,3 +1,6 @@
+pub mod grid;
+pub mod vec;
+
 use std::fmt::Display;
 
 pub fn print_day(day: u32, output: (impl Display, impl Display)) {
